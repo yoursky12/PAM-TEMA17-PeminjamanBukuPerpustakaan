@@ -1,4 +1,4 @@
-package ai
+package com.example.pertemuan7.ai
 
 val KATEGORI_BUKU = listOf(
     "Pemrograman",
