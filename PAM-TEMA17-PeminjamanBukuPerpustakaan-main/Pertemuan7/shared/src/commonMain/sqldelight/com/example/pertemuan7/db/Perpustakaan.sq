@@ -1,0 +1,45 @@
+-- Tabel Utama: Menyesuaikan dengan PeminjamanDto
+CREATE TABLE PeminjamanEntity (
+    id TEXT PRIMARY KEY,
+    id_peminjaman TEXT NOT NULL,
+    nama_peminjam TEXT NOT NULL,
+    id_buku TEXT NOT NULL,
+    judul_buku TEXT NOT NULL,
+    penulis TEXT NOT NULL,
+    penerbit TEXT NOT NULL,
+    status TEXT NOT NULL,
+    denda REAL,
+    catatan TEXT
+);
+
+-- Query untuk Tabel Utama
+semuaPeminjaman:
+SELECT * FROM PeminjamanEntity ORDER BY id DESC;
+
+simpanPeminjaman:
+INSERT OR REPLACE INTO PeminjamanEntity VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
+hapusSemuaPeminjaman:
+DELETE FROM PeminjamanEntity;
+
+
+-- Tabel Draf: Untuk menyimpan form yang belum disubmit (Opsional, sesuaikan field yang perlu didraf)
+CREATE TABLE DrafPeminjaman (
+    id INTEGER NOT NULL PRIMARY KEY,
+    nama_peminjam TEXT,
+    id_buku TEXT,
+    judul_buku TEXT,
+    penulis TEXT,
+    penerbit TEXT,
+    catatan TEXT
+);
+
+-- Query untuk Tabel Draf
+simpanDraf:
+INSERT OR REPLACE INTO DrafPeminjaman VALUES (1, ?, ?, ?, ?, ?, ?);
+
+ambilDraf:
+SELECT * FROM DrafPeminjaman WHERE id = 1;
+
+hapusDraf:
+DELETE FROM DrafPeminjaman;
