@@ -162,7 +162,7 @@ fun LayarFormPeminjaman(
     }
 }
 
-private val IkonKembali: ImageVector by lazy {
+internal val IkonKembali: ImageVector by lazy {
     ImageVector.Builder(
         name = "Kembali",
         defaultWidth = 24.dp,

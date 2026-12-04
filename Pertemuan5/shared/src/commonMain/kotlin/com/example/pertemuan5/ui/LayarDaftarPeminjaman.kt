@@ -25,7 +25,8 @@ import com.example.pertemuan5.repository.FakePeminjamanDataSource
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LayarDaftarPeminjaman(
-    onTambahKlik: () -> Unit = {}
+    onTambahKlik: () -> Unit,
+    onPeminjamanKlik: (String) -> Unit
 ) {
     val dataList by FakePeminjamanDataSource.daftarPeminjaman.collectAsState()
 
@@ -55,7 +56,7 @@ fun LayarDaftarPeminjaman(
                 items = dataList,
                 key = { it.idPeminjaman }
             ) { item ->
-                KartuPeminjaman(item = item)
+                KartuPeminjaman(item = item, onKlik = { onPeminjamanKlik(item.idPeminjaman) })
             }
         }
     }

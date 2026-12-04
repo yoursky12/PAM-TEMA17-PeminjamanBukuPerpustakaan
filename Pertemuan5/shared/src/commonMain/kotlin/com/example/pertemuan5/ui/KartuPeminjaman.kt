@@ -45,8 +45,9 @@ fun LabelStatus(status: StatusPeminjaman) {
 }
 
 @Composable
-fun KartuPeminjaman(item: Peminjaman) {
+fun KartuPeminjaman(item: Peminjaman, onKlik: () -> Unit) {
     Card(
+        onClick = onKlik,
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp),

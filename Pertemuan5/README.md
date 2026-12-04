@@ -6,12 +6,30 @@ Aplikasi ini berfokus pada sistem manajemen **Peminjaman Buku Perpustakaan** (Te
 ## Checklist Pemenuhan Checkpoint
 1. **Layar Form Entitas Utama (`LayarFormPeminjaman`) dengan Satu `KolomTeks` Tanpa State:**
    - Menggunakan satu composable reusable `KolomTeks` tanpa state internal (state hoisting penuh) untuk seluruh kolom input (`Nama Peminjam`, `Judul Buku`, `Pengarang`, `Penerbit`, dan `Catatan`).
-   - Didesain modular (`onKembali`, `onSimpanBerhasil`) agar siap digunakan kembali sebagai tujuan navigasi pada pertemuan berikutnya.
+   - Didesain modular (`onKembali`, `onSimpanBerhasil`) untuk kembali dari rute Form ke Daftar.
 2. **`UiState` dengan Properti `bisaSimpan` & `ViewModel` dengan `StateFlow`:**
    - `FormPeminjamanUiState` memiliki properti terhitung (`computed property`) `bisaSimpan` yang bernilai `true` hanya apabila seluruh kolom wajib telah terisi.
    - `FormPeminjamanViewModel` mengelola state form melalui `MutableStateFlow` / `StateFlow` dan hanya menyimpan data bila `bisaSimpan == true`.
 3. **Penyimpanan Data & Pembaruan Layar Daftar Otomatis:**
    - `FakePeminjamanDataSource` mengelola daftar peminjaman menggunakan `StateFlow` sehingga data baru yang disimpan langsung masuk ke penyimpanan dan otomatis muncul pada urutan teratas `LayarDaftarPeminjaman`.
+
+## Checkpoint Navigasi Minggu 5
+
+Satu `NavHost` di `App.kt` menghubungkan lima rute bertipe yang dideklarasikan dengan `@Serializable`. Daftar menjadi layar awal. Tab **Daftar**, **Beranda**, dan **Profil** berpindah menggunakan `popUpTo` dengan `saveState = true`, `launchSingleTop = true`, dan `restoreState = true`.
+
+```mermaid
+flowchart TD
+    Mulai((Mulai)) --> Daftar[Daftar Peminjaman]
+    Daftar <-->|Tab| Beranda[Beranda]
+    Daftar <-->|Tab| Profil[Profil]
+    Beranda <-->|Tab| Profil
+    Daftar -->|Pilih kartu| Detail["Detail(id peminjaman)"]
+    Detail -->|Kembali| Daftar
+    Daftar -->|Tombol tambah| Form[Form Peminjaman]
+    Form -->|Simpan atau kembali| Daftar
+```
+
+Kartu meneruskan `idPeminjaman` ke `Detail(id: String)`. `DetailPeminjamanViewModel` menggunakan ID tersebut untuk memuat data peminjaman dari repository. Data baru yang disimpan melalui form langsung muncul di daftar.
 
 ## Struktur Berkas Utama (`shared`)
 ```text
@@ -26,11 +44,14 @@ Pertemuan5/shared/src/commonMain/kotlin/com/example/pertemuan5/
 │   └── FakePeminjamanDataSource.kt
 └── ui/
     ├── KolomTeks.kt
+    ├── DetailPeminjamanViewModel.kt
     ├── FormPeminjamanUiState.kt
     ├── FormPeminjamanViewModel.kt
     ├── KartuPeminjaman.kt
     ├── LayarDaftarPeminjaman.kt
-    └── LayarFormPeminjaman.kt
+    ├── LayarDetailPeminjaman.kt
+    ├── LayarFormPeminjaman.kt
+    └── LayarTab.kt
 ```
 
 ## Tabel Pembagian Tugas
@@ -49,11 +70,12 @@ Pertemuan5/shared/src/commonMain/kotlin/com/example/pertemuan5/
 
 ## Tangkapan Layar Aplikasi
 
-> Silakan tambahkan tangkapan layar terbaru setelah menjalankan aplikasi pada emulator Android atau Desktop:
+Tangkapan layar diambil dari aplikasi Compose Desktop yang berjalan di Windows.
 
-- **Layar Daftar Peminjaman (Awal):**
-  `<!-- Tambahkan tangkapan layar daftar awal di sini -->`
-- **Layar Form Tambah Peminjaman (Tombol Simpan Nonaktif / Aktif):**
-  `<!-- Tambahkan tangkapan layar layar form di sini -->`
-- **Layar Daftar Setelah Data Baru Ditambahkan:**
-  `<!-- Tambahkan tangkapan layar daftar setelah data baru tersimpan di sini -->`
+| Daftar Peminjaman | Detail Peminjaman | Form Peminjaman |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/daftar.png" width="220" alt="Daftar peminjaman buku"> | <img src="docs/screenshots/detail.png" width="220" alt="Detail peminjaman P010"> | <img src="docs/screenshots/form.png" width="220" alt="Form tambah peminjaman"> |
+
+| Beranda | Profil |
+| :---: | :---: |
+| <img src="docs/screenshots/beranda.png" width="220" alt="Ringkasan peminjaman pada tab Beranda"> | <img src="docs/screenshots/profil.png" width="220" alt="Informasi proyek pada tab Profil"> |
